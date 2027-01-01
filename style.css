@@ -33,7 +33,7 @@ section h1,h2{margin-bottom:45px}
 .crumb{padding-top:48px;color:var(--muted);font-size:14px}.crumb+section{border:0;min-height:60vh}
 .bio p{font-size:clamp(20px,2.1vw,36px);max-width:54ch}
 .grid,.gallery,.steps,.skills,.contact,.foot,.links{display:grid;gap:20px}
-.skills,.gallery{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(4,1fr)}
+.skills,.gallery{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(4,1fr)}
 .project,.cert,article,.tile{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(140deg,#151724,#0b0c13);overflow:hidden;overflow-wrap:anywhere}
 .tile{line-height:1.4}.tile b{display:grid;place-items:center;width:52px;height:52px;background:linear-gradient(145deg,#4369ed,#40218c);border-radius:14px;margin-bottom:20px;font-size:22px}
 .project{display:flex;flex-direction:column}.project img{width:100%;aspect-ratio:1.58;border-radius:12px}.project strong{margin-top:auto;gap:10px;color:#abb6ff}figcaption,h3{font-size:clamp(21px,1.85vw,32px);font-weight:bold;letter-spacing:-.035em;margin:24px 0 12px}
@@ -160,3 +160,11 @@ details>.faq-answer{overflow:hidden}details[open]>.faq-answer{animation:faq-in .
 }
 @media(max-width:760px){.hero .portal-canvas{width:96%;height:96%;inset:0 2% auto}.portal-card{width:40%}.portal-card-3{width:42%}}
 @media(min-width:761px){.portal-scene{max-width:max(450px,calc((100svh - 175px)*1.04))}}
+
+/* Four project previews: balance the portal around its visible center. */
+.portal-card-4{left:1%;bottom:8%;width:37.5%;--ry:10deg;--rx:6deg;z-index:3}
+.portal-card-3{width:37.5%;bottom:8%}
+.chip-3{left:2%;top:48%;bottom:auto}.chip-4{left:42%;bottom:2%}
+@media(max-width:960px){.portal-card-1{top:8%}.portal-card-2{top:5%}}
+@media(max-width:760px){.portal-scene{aspect-ratio:1}.portal-card{width:40%}.portal-card-1{top:6%}.portal-card-2{top:4%}.portal-card-3,.portal-card-4{width:40%;bottom:4%}.chip-3{left:2%;top:48%;bottom:auto}.chip-4{left:42%;bottom:1%}}
+@media(max-width:360px){.portal-scene{aspect-ratio:.95}.chip-3{top:47%}}

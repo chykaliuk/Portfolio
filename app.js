@@ -28,7 +28,8 @@ const contacts='<div class="contacts"><span>'+icon('pin')+country+'</span><a hre
 const projectData=[
 ['Youthoo Autoservice','youthoo-autoservice','Eine Werkstatt in Kiel stellt ihre Leistungen und Reparaturfälle vor. Der Weg zur Terminanfrage ist kurz.|A Kiel auto shop presents its services and repairs with a direct route to booking enquiries.|Сайт автомайстерні в Кілі з описом послуг, прикладами ремонту та зручним записом.','HTML · CSS · JavaScript'],
 ['RAUMWERK','RAUMWERK','Eine Website für Malerei und Raumgestaltung, auf der Farben, Materialien und Räume im Mittelpunkt stehen.|A painting and interior design website focused on colour, materials and spaces.|Сайт про фарбування й оформлення інтер’єрів з акцентом на кольорах та матеріалах.','UI/UX · CSS · Responsive Design'],
-['DRIVEON Fahrschule','driveon-fahrschule','Führerscheinklassen, Preise und ein interaktives Theoriequiz für eine Fahrschule in Hannover.|Licence categories, prices and an interactive theory quiz for a driving school in Hanover.|Категорії прав, ціни та інтерактивний тест з теорії для автошколи в Ганновері.','JavaScript · UI/UX · CSS']];
+['DRIVEON Fahrschule','driveon-fahrschule','Führerscheinklassen, Preise und ein interaktives Theoriequiz für eine Fahrschule in Hannover.|Licence categories, prices and an interactive theory quiz for a driving school in Hanover.|Категорії прав, ціни та інтерактивний тест з теорії для автошколи в Ганновері.','JavaScript · UI/UX · CSS'],
+["TERRA VOYAGE","TERRA-VOYAGE","Eine Reise-Website als Demo mit interaktivem 3D-Globus, Hotelbeispielen und persönlichem Reiseplaner.|A travel website demo with an interactive 3D globe, sample hotels and a personal trip planner.|Демо туристичного сайту з інтерактивним 3D-глобусом, прикладами готелів та персональним планувальником подорожей.","Three.js · WebGL · UI/UX"]];
 const skills=['HTML','CSS','JavaScript','Angular','Responsive Webdesign|Responsive web design|Адаптивний вебдизайн','UI/UX','3D Webdesign|3D web design|3D-вебдизайн','Animation|Animation|Анімація','GitHub','Erstellung moderner Unternehmenswebsites|Modern business websites|Сучасні корпоративні сайти'];
 const processSteps=[
 ['Idee|Idea|Ідея','Wir klären, wen die Website erreichen und was sie ermöglichen soll.|We define the audience and what they should be able to do.|Визначаємо аудиторію та завдання сайту.'],
@@ -99,5 +100,6 @@ window.enhance?.();
 }
 function mark(){let n=page;if(!n)all('section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.42)n=pages.indexOf(s.id)});all('[data-nav]').forEach(a=>{const active=+a.dataset.nav===n;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current',page?'page':'location');else a.removeAttribute('aria-current')})}
 render();mark();
+
 
 

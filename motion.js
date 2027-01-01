@@ -90,12 +90,13 @@ function makePortal(host,signal,reduced){
  function place(time){
   const strength=minorMode?.42:1;
   cards.forEach((card,i)=>{
-   const phase=time*.75+i*TAU/3;
-   const x=(sin(phase)*10+px*(i===0?-12:12))*strength,y=(cos(phase)*11+py*10+scroll*(i===2?24:-14))*strength;
+   const phase=time*.75+i*TAU/cards.length;
+   const left=i===0||i===3, bottom=i>=2;
+   const x=(sin(phase)*10+px*(left?-12:12))*strength,y=(cos(phase)*11+py*10+scroll*(bottom?24:-14))*strength;
    const near=.5+.5*sin(phase-.65);
    card.style.setProperty('--dx',x.toFixed(2)+'px');card.style.setProperty('--dy',y.toFixed(2)+'px');
-   card.style.setProperty('--ry',((i===0?10:-10)+px*4+sin(phase)*2).toFixed(2)+'deg');
-   card.style.setProperty('--rx',((i===2?6:-4)+py*3+cos(phase)*2).toFixed(2)+'deg');
+   card.style.setProperty('--ry',((left?10:-10)+px*4+sin(phase)*2).toFixed(2)+'deg');
+   card.style.setProperty('--rx',((bottom?6:-4)+py*3+cos(phase)*2).toFixed(2)+'deg');
    card.style.setProperty('--zoom',(1+near*.075*strength).toFixed(3));
   });
   if(!minorMode)chips.forEach((chip,i)=>{
